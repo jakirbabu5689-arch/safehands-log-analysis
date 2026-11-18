@@ -40,7 +40,17 @@ auth.log has 500 lines. 300 are `Failed password` events, 200 are normal activit
 **18 Nov 2026, 03:20 - 03:29: 98 failed logins in 10 minutes** (about a third of all failures). The busiest single minute was 03:25 with 16 failures. Three attackers were active at the same time in this window.
 
 ## Why these entries are suspicious
-(write this in your own words, see the prompts below)
+Why thee enteries are suspicious 
+1. To many attempts, too fast .Say what happene at 03:25 (16 failures in oe mintue) and that a person typing  a password can't do that.It points to an automated tool.
+2. Many usernames from one IP .Say that IP's like 185.220.191.45 tried root ,admin ,test,oracle, ubuntu and uest. A real user knows their own username , so this is usrname guessing.
+3. Overlapping attackers at the same time . Say that three different Ip's attacked between 03:20 and 03:29 (98 failures in 10 mintues 0. Several unrelated sources hitting the server together suggests automted scanning .
+4. A low-and-slow attacker: Say that 61.177.172.140 made only 20 attempts ,spread from 01:06 to 22:27 .It's quiet on purpose to avoid simple rate-based alerts, but real it still never logged in sucessfully.
+5. Normal vs Attack trrafic : Say that legimiate accepted password logins come from the internal address 10.10.5.21 and successeded , while the attackin IP's only produces failure .Also mention that no attacking IP ever got an accepted password , so the attack did not.
+
 
 ## Recommendations
-(your ideas)
+1. Block the top 5 IP's at the fiewall , and use fail2ban to ban any IP after ,say ,5 failed logins in 5 mintues .
+2. Disable root login over SSH (permit Rootlogin no in /etc/ssh/sshd/_config), since root was a favorite target.
+3.Use SSH keys instead of passwors (passwordAuthentication no) ,so guessing passwords stops working 
+4. create a detection rule for 5 or more Failed password  events from one Ip in 5 mintues 
+5. Optional : restrict SSH to internal IP;s or a VPN ,since the jump server i internal .
